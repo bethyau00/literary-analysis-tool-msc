@@ -1,0 +1,15 @@
+# Python dependencies
+venv/
+env/
+site-packages/
+__pycache__/
+*.pyc
+.env
+
+# IDE files
+.vscode/
+.DS_Store
+
+# Project specific
+*.log
+

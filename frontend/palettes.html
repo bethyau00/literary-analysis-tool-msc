@@ -1,0 +1,85 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head>
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Makes page responsive on mobile devices -->
+    <title>Author Emotion Palettes</title>
+    <link rel="stylesheet" href="palette_styles.css"> <!-- Links to external CSS file for styling -->
+</head>
+<body>
+    <!-- Simple header -->
+    <header class="header">
+        <div class="container"> <!-- Container div centers content and limits max width -->
+            <h1>Author Emotion Palettes</h1>
+            <nav>
+                <a href="index.html">← Back to Analysis</a> <!-- Navigation link back to main analysis page -->
+                <a href="dashboard.html">Dashboard</a> <!-- Navigation link to dashboard -->
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main content area -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Page title and description -->
+            <div class="page-intro">
+                <h2>Saved Author Palettes</h2>
+                <p>View and compare the emotional colour profiles of different authors</p> <!-- Explains what this page does -->
+            </div>
+
+            <!-- Controls section -->
+            <div class="controls">
+                <div class="sort-section">
+                    <label for="sortSelect">Sort by:</label>
+                    <select id="sortSelect" onchange="sortPalettes()"> <!-- Dropdown that triggers JavaScript function when changed -->
+                        <option value="newest">Newest First</option>
+                        <option value="oldest">Oldest First</option>
+                        <option value="author">Author Name</option> <!-- Sort alphabetically by author name -->
+                        <option value="emotion">Dominant Emotion</option> <!-- Sort by primary emotion type -->
+                    </select>
+                </div>
+                
+                <div class="action-buttons">
+                    <button onclick="exportPalettes()" class="btn btn-secondary">Export All</button> <!-- Downloads all palettes as JSON file -->
+                    <button onclick="clearAllPalettes()" class="btn btn-danger">Clear All</button> <!-- Deletes all saved palettes permanently -->
+                </div>
+            </div>
+
+            <!-- Palette grid -->
+            <div id="paletteGrid" class="palette-grid"> <!-- Container where palette cards will be displayed -->
+                <!-- Palette cards will be inserted here by JavaScript -->
+            </div>
+
+            <!-- Empty state -->
+            <div id="emptyState" class="empty-state"> <!-- Shown when no palettes are saved -->
+                <div class="empty-content">
+                    <h3>No Palettes Saved Yet</h3>
+                    <p>Analyse some literary texts to generate emotion-based colour palettes</p> <!-- Instructions for user -->
+                    <a href="index.html" class="btn btn-primary">Start Analysis</a> <!-- Link to begin creating palettes -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Comparison modal -->
+    <div id="compareModal" class="modal"> <!-- Popup window for comparing two author palettes -->
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Compare Author Palettes</h3>
+                <button onclick="closeCompareModal()" class="close-btn">&times;</button> <!-- X button to close modal -->
+            </div>
+            <div id="compareContent" class="modal-body"> <!-- Content area filled by JavaScript -->
+                <!-- Comparison content will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Simple notification -->
+    <div id="notification" class="notification"> <!-- Toast message that appears temporarily -->
+        <span id="notificationMessage"></span> 
+        <button onclick="hideNotification()" class="close-btn">&times;</button> <!-- Button to dismiss notification early -->
+    </div>
+
+    <script src="palette_display.js"></script> <!-- Links to JavaScript file that handles all the functionality -->
+</body>
+</html>

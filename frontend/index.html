@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Literary Analysis Tool</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script> <!-- Added Chart.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/3.0.1/jspdf.umd.min.js"></script> <!-- Added jsPDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script> <!-- Added PDF.js - not for export, but parsing in -->
+    <script src="https://d3js.org/d3.v7.min.js"></script> <!-- Added for d3.js - to do the bubble chart and stuff --> 
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vis/4.21.0/vis.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/vis/4.21.0/vis.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="library_styles.css">
+    <script src="library_data.js"></script>
+    <script src="library.js"></script>
+
+</head>
+<body>
+
+        <!-- Modern Hero Section -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1 class="hero-title">Literary Analysis Tool</h1>
+                <p class="hero-subtitle">Unlock the hidden stories within stories using NLP</p>
+                <p class="hero-description">
+                    Transform any literary text into character analysis and thematic insights using natural language processing algorithms.
+                </p>
+                
+                <div class="hero-cta">
+                    <a href="#upload-section" class="cta-button">Start Your Analysis →</a>
+
+                </div>
+    
+                <div class="hero-features">
+                    <div class="hero-feature">
+                        <div class="feature-icon">🧠</div>
+                        <div class="feature-title">Character Intelligence</div>
+                        <div class="feature-description">AI-powered character recognition and sentiment tracking throughout narratives</div>
+                    </div>
+                    
+                    <div class="hero-feature">
+                        <div class="feature-icon">🔍</div>
+                        <div class="feature-title">Theme Discovery</div>
+                        <div class="feature-description">Automatic extraction and ranking of key themes and literary motifs</div>
+                    </div>
+                    
+                    <div class="hero-feature">
+                        <div class="feature-icon">📊</div>
+                        <div class="feature-title">Visual Insights</div>
+                        <div class="feature-description">Interactive charts revealing character relationships and emotional arcs</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    <!-- How It Works Section -->
+    <div class="how-it-works-section">
+        <button onclick="toggleHowItWorks()" class="how-it-works-toggle collapsed" id="howItWorksToggle">
+            How It Works
+        </button>
+        <div id="howItWorksContent" class="how-it-works-content collapsed">
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h4>Upload Your Text</h4>
+                    <p>Choose a PDF, Word document, or paste text directly. The tool support books, essays, stories - any literary text you want to analyse.</p>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h4>AI Analysis</h4>
+                    <p>The system automatically finds characters, maps their relationships, analyses emotions, and identifies themes using advanced language processing.</p>
+                </div>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h4>Interactive Results</h4>
+                    <p>Explore character networks, view sentiment charts, discover themes, and see your text's emotional colour palette.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+        <div class="cta-box">
+            <p class="cta-primary">Ready to discover what lies beneath your favorite literary works?</p>
+            <p class="cta-secondary">Upload your text below and let our AI-powered analysis reveal the hidden patterns and insights.</p>
+        </div>
+    </div>
+    </section>
+    
+    <div class="app-container">
+
+        <main class="app-main">
+             <!-- Upload Literary Works Section -->
+            <div class="app-upload" id="upload-section">
+                <textarea id="textInput" placeholder="Paste your text here..." rows="10"></textarea>
+                <input type="file" id="upload-file" accept=".txt,.doc,.docx,.pdf,.rtf,.epub,.mobi">
+                <button class="analyse-button" onclick="analyseText()">Analyse Text</button>
+            </div>
+
+        </main>
+    </div>
+
+    <div class="sample-library">
+        <div class="library-header">
+            <h2 class="library-title">Try Sample Texts</h2>
+            <p class="library-subtitle">Explore classic literature with instant analysis</p>
+        </div>
+
+        <div class="books-grid" id="booksGrid">
+            <!-- Books will be populated by JavaScript -->
+        </div>
+    </div>
+
+    <!-- spinner -->
+    <div id="loadingContainer" class="loading-container">
+        <div class="loading-spinner"></div>
+        <div class="loading-text">Analysing Your Text...</div>
+        <div class="loading-subtext">
+            Our NLP algorithms are processing your literary work<br>
+            Identifying characters, analysing sentiment, and extracting themes
+        </div>
+    </div>
+
+<script src="script.js"></script> <!-- Regular Javascript Link -->
+<script src="pdf-export.js"></script> <!-- PDF export.js Link for Separation of Concerns -->
+</body>
+</html>

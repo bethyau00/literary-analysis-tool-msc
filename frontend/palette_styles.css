@@ -1,0 +1,451 @@
+/* Simple, clean palette gallery styles */
+
+/* Global reset - removes browser defaults and ensures consistent box model */
+* {
+    margin: 0; /* Removes default margins from all elements */
+    padding: 0; /* Removes default padding from all elements */
+    box-sizing: border-box; /* Makes padding and borders count inside element width, not add to it */
+}
+
+/* Base document styling - sets foundation typography and colours */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; 
+    background-color: #f8f9fa; 
+    color: #212529; /* Dark grey text for good readability */
+    line-height: 1.6; 
+}
+
+/* Content wrapper - centres content and limits maximum width */
+.container {
+    max-width: 1200px; 
+    margin: 0 auto; 
+    padding: 0 20px;
+}
+
+/* Site header - creates clean top navigation bar */
+.header {
+    background: white; /* White background to stand out from page background */
+    border-bottom: 1px solid #dee2e6; 
+    padding: 1rem 0; 
+}
+
+.header .container {
+    display: flex; /* Enables flexible layout for header content */
+    justify-content: space-between; 
+    align-items: center; 
+}
+
+.header h1 {
+    font-size: 1.5rem; /* Larger text for main heading */
+    font-weight: 600; /* Semi-bold weight for emphasis */
+    color: #212529; 
+}
+
+.header nav {
+    display: flex; /* Lays out navigation links horizontally */
+    gap: 1rem; 
+}
+
+.header nav a {
+    color: #6c757d; /* Muted colour for secondary navigation */
+    text-decoration: none; 
+    padding: 0.5rem 1rem; /* Clickable area padding for better usability */
+    border-radius: 4px; 
+    transition: all 0.2s ease; 
+}
+
+.header nav a:hover {
+    background-color: #f8f9fa; /* Light background on hover for feedback */
+    color: #495057; /* Darker text on hover for better contrast */
+}
+
+/* Main content area - provides structure for page body */
+.main-content {
+    padding: 2rem 0; /* Vertical spacing around main content */
+}
+
+/* Page introduction - centres and styles the page header area */
+.page-intro {
+    text-align: center; /* Centres introductory content */
+    margin-bottom: 2rem; /* Space below intro before main content */
+}
+
+.page-intro h2 {
+    font-size: 2rem; 
+    font-weight: 600; 
+    margin-bottom: 0.5rem; 
+    color: #212529; 
+}
+
+.page-intro p {
+    color: #6c757d; 
+    font-size: 1.1rem; 
+}
+
+/* Control panel - creates functional toolbar for sorting and actions */
+.controls {
+    display: flex; /* Flexible layout for control elements */
+    justify-content: space-between; 
+    align-items: center; /* Vertically aligns all controls */
+    margin-bottom: 2rem; /* Space below controls before main content */
+    padding: 1rem; 
+    background: white; 
+    border-radius: 8px; 
+    border: 1px solid #dee2e6; 
+}
+
+.sort-section {
+    display: flex; /* Horizontal layout for label and dropdown */
+    align-items: center; /* Vertically centres label with dropdown */
+    gap: 0.5rem; /* Small space between label and dropdown */
+}
+
+.sort-section label {
+    font-weight: 500; 
+    color: #495057; /* Neutral colour for form labels */
+}
+
+.sort-section select {
+    padding: 0.5rem; 
+    border: 1px solid #ced4da;
+    border-radius: 4px; 
+    background: white; 
+    color: #495057; 
+    cursor: pointer;
+}
+
+.action-buttons {
+    display: flex; 
+    gap: 0.5rem; 
+}
+
+/* Button system - creates consistent interactive elements across the site */
+.btn {
+    padding: 0.5rem 1rem; /* Standard button padding for comfortable clicking */
+    border: none; 
+    border-radius: 4px; 
+    font-weight: 500; 
+    text-decoration: none; /* Removes underlines when used on links */
+    display: inline-block; 
+    cursor: pointer; /* Hand cursor for all button-like elements */
+    transition: all 0.2s ease; 
+    font-size: 0.9rem; 
+}
+
+.btn-primary {
+    background-color: #007bff; 
+    color: white; 
+}
+
+.btn-primary:hover {
+    background-color: #0056b3; /* Darker blue on hover for feedback */
+}
+
+.btn-secondary {
+    background-color: #6c757d; 
+    color: white; 
+}
+
+.btn-secondary:hover {
+    background-color: #545b62; /* Darker grey on hover */
+}
+
+.btn-danger {
+    background-color: #dc3545; 
+    color: white; 
+}
+
+.btn-danger:hover {
+    background-color: #c82333; /* Darker red on hover for warning emphasis */
+}
+
+/* Palette display grid - creates responsive layout for palette cards */
+.palette-grid {
+    display: grid; 
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); 
+    margin-bottom: 2rem; 
+}
+
+/* Individual palette cards - styles each author's emotional colour profile */
+.palette-card {
+    background: white; 
+    border: 1px solid #dee2e6; 
+    border-radius: 8px; 
+    padding: 1.5rem; 
+    transition: all 0.2s ease; 
+}
+
+.palette-card:hover {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); 
+    transform: translateY(-2px); /* Slight upward movement for interactive feedback */
+}
+
+/* Card header - displays author name and creation date */
+.card-header {
+    display: flex; 
+    justify-content: space-between; 
+    align-items: flex-start; /* Aligns items to top (in case of line wrapping) */
+    margin-bottom: 1rem; 
+}
+
+.author-name {
+    font-size: 1.2rem; /* Larger text for author name prominence */
+    font-weight: 600; 
+    color: #212529; 
+    margin: 0; 
+}
+
+.date-created {
+    font-size: 0.8rem; /* Small text for secondary information */
+    color: #6c757d; 
+    background-color: #f8f9fa; 
+    padding: 0.25rem 0.5rem; 
+    border-radius: 4px; /
+}
+
+/* Colour swatches display - shows the author's emotional colour palette */
+.color-swatches {
+    display: grid; /* Grid layout for organised colour display */
+    grid-template-columns: repeat(5, 1fr); /* Five equal-width colour columns */
+    gap: 0.5rem; 
+    margin: 1rem 0; 
+    padding: 1rem; /* Internal padding for contained appearance */
+    background-color: #f8f9fa; 
+    border-radius: 6px; 
+}
+
+.color-swatch {
+    aspect-ratio: 1; /* Makes colour squares perfectly square */
+    border-radius: 4px; 
+    border: 2px solid white; 
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); 
+    cursor: pointer; /* Hand cursor to indicate colours are clickable */
+    transition: all 0.2s ease;
+    position: relative; /* Enables positioning for tooltip */
+}
+
+.color-swatch:hover {
+    transform: scale(1.1); /* Enlarges colour square on hover */
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2); /* Enhanced shadow on hover */
+}
+
+/* Colour code tooltip - shows hex codes when hovering over colours */
+.color-swatch::after {
+    content: attr(data-hex); 
+    position: absolute; 
+    bottom: -2rem; /* Places tooltip below the colour square */
+    left: 50%; /* Centres tooltip horizontally */
+    transform: translateX(-50%); 
+    background: rgba(0, 0, 0, 0.8); 
+    color: white; 
+    padding: 0.25rem 0.5rem; /* Compact padding for tooltip */
+    border-radius: 4px; 
+    font-size: 0.7rem; 
+    white-space: nowrap; /* Prevents text wrapping in tooltip */
+    opacity: 0; /* Hidden by default */
+    pointer-events: none; /* Prevents tooltip from interfering with mouse */
+    transition: opacity 0.2s ease; /* Smooth fade in/out animation */
+}
+
+.color-swatch:hover::after {
+    opacity: 1; /* Shows tooltip on hover */
+}
+
+/* Emotion information - displays the author's emotional profile data */
+.emotion-info {
+    margin-top: 1rem; /* Space above emotion information */
+}
+
+.dominant-emotion {
+    font-weight: 600; /* Bold text for primary emotion */
+    color: #495057; /* Neutral colour for information text */
+    margin-bottom: 0.5rem; /* Space below dominant emotion */
+}
+
+.emotion-list {
+    display: grid; /* Grid layout for emotion items */
+    grid-template-columns: repeat(2, 1fr); 
+    gap: 0.25rem; /* Small gaps between emotion items */
+    font-size: 0.8rem; 
+    color: #6c757d; 
+}
+
+.emotion-item {
+    display: flex; /* Flexible layout for emotion name and count */
+    justify-content: space-between; /* Separates emotion name from count */
+    padding: 0.25rem; /* Small padding for touch-friendly areas */
+    background-color: #f8f9fa; /* Light background for subtle definition */
+    border-radius: 4px;
+}
+
+/* Card action buttons - provides interactions for each palette */
+.card-actions {
+    display: flex; /* Horizontal layout for action buttons */
+    gap: 0.5rem; /* Space between action buttons */
+    margin-top: 1rem; /* Space above action section */
+    padding-top: 1rem; /* Internal spacing above actions */
+    border-top: 1px solid #dee2e6; /* Top border to separate actions from content */
+}
+
+.action-btn {
+    flex: 1; /* Each button takes equal width */
+    padding: 0.5rem; 
+    border: 1px solid #ced4da; 
+    background: white; 
+    border-radius: 4px; /* Rounded corners for consistency */
+    font-size: 0.8rem; 
+    cursor: pointer;
+    transition: all 0.2s ease; 
+
+}
+
+.action-btn:hover {
+    background-color: #f8f9fa; /* Light background on hover */
+    border-color: #007bff; /* Blue border for hover feedback */
+    color: #007bff; /* Blue text to match border */
+}
+
+/* Empty state display - shown when no palettes are saved */
+.empty-state {
+    display: none; /* Hidden by default, shown by JavaScript when needed */
+    text-align: center; /* Centres empty state content */
+    padding: 4rem 2rem; 
+}
+
+.empty-content h3 {
+    font-size: 1.5rem; /* Large text for empty state heading */
+    color: #495057; /* Neutral colour for informational text */
+    margin-bottom: 0.5rem; /* Space below heading */
+}
+
+.empty-content p {
+    color: #6c757d; /* Muted colour for descriptive text */
+    margin-bottom: 2rem; /* Space below description before action button */
+}
+
+/* Modal overlay system - creates popup windows for comparisons */
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed; /* Stays in place when scrolling */
+    top: 0; /* Covers entire viewport from top */
+    left: 0; /* Covers entire viewport from left */
+    width: 100%; 
+    height: 100%; 
+    background-color: rgba(0, 0, 0, 0.5); 
+    z-index: 1000; /* High z-index to appear above other content */
+    align-items: center; 
+    justify-content: center; 
+}
+
+.modal.active {
+    display: flex; /* Shows modal and enables centering when active */
+}
+
+.modal-content {
+    background: white; /* White background for modal content */
+    border-radius: 8px; 
+    padding: 2rem; /* Generous padding for content spacing */
+    max-width: 800px; /* Limits maximum width for readability */
+    width: 90%; /* Responsive width with margin on small screens */
+    max-height: 80vh; /* Limits height to prevent overflow on short screens */
+    overflow-y: auto; /* Enables scrolling if content is too tall */
+}
+
+/* Modal header - provides title and close button */
+.modal-header {
+    display: flex; /* Flexible layout for header elements */
+    justify-content: space-between; /* Separates title from close button */
+    align-items: center; /* Vertically centres header content */
+    margin-bottom: 1rem; /* Space below header */
+    padding-bottom: 1rem; /* Internal spacing below header */
+    border-bottom: 1px solid #dee2e6; /* Bottom border for separation */
+}
+
+.close-btn {
+    background: none; /* Removes default button background */
+    border: none; /* Removes default button border */
+    font-size: 1.5rem; /* Large text for close button visibility */
+    cursor: pointer; /* Hand cursor for interactivity */
+    color: #6c757d; 
+    padding: 0.25rem; 
+}
+
+.close-btn:hover {
+    color: #495057; /* Darker colour on hover for feedback */
+}
+
+/* Notification toast - displays temporary messages to users */
+.notification {
+    position: fixed; /* Stays in place relative to viewport */
+    top: 20px; /* 20px from top of screen */
+    right: 20px; /* 20px from right edge of screen */
+    background: #28a745; /* Green background for success messages */
+    color: white; /* White text for contrast */
+    padding: 1rem 1.5rem; /* Comfortable padding for message text */
+    border-radius: 4px; 
+    display: none; 
+    align-items: center; /* Centres content vertically */
+    gap: 1rem; 
+    z-index: 1001; /* Higher z-index than modal to appear above everything */
+}
+
+.notification.show {
+    display: flex; /* Shows notification and enables layout when active */
+}
+
+.notification.error {
+    background: #dc3545; /* Red background for error messages */
+}
+
+/* Comparison layout - displays two author palettes side by side */
+.comparison-grid {
+    display: grid; /* Grid layout for comparison cards */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Responsive columns with minimum width */
+    gap: 1rem; /* Space between comparison cards */
+    margin-top: 1rem; /* Space above comparison grid */
+}
+
+.comparison-card {
+    border: 1px solid #dee2e6; /* Border for card definition */
+    border-radius: 8px; 
+    padding: 1rem; 
+}
+
+.comparison-card h4 {
+    margin-bottom: 0.5rem; /* Space below comparison card heading */
+    color: #212529;
+}
+
+.comparison-colors {
+    display: flex; /* Horizontal layout for colour display */
+    gap: 0.25rem; 
+    margin-bottom: 0.5rem; /* Space below colour strip */
+}
+
+.comparison-color {
+    width: 20px; /* Fixed width for colour squares */
+    height: 20px; 
+    border-radius: 4px; 
+    border: 1px solid white; 
+}
+
+/* Responsive design - adapts layout for mobile devices */
+@media (max-width: 768px) {
+    .controls {
+        flex-direction: column; /* Stacks control elements vertically on mobile */
+        gap: 1rem; 
+        align-items: stretch; /* Stretches elements to full width */
+    }
+    
+    .palette-grid {
+        grid-template-columns: 1fr; /* Single column layout on mobile */
+    }
+    
+    .color-swatches {
+        grid-template-columns: repeat(4, 1fr); /* Reduces to 4 colours per row on mobile */
+    }
+    
+    .emotion-list {
+        grid-template-columns: 1fr; /* Single column for emotion list on mobile */
+    }
+}
